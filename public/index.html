@@ -1,0 +1,2584 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JC Estúdio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: single-page storefront — wordmark header, hero statement, product grid (2 col mobile / 3 col desktop), floating WhatsApp CTA. Deliberate single warm-beige palette matched to the logo background, not theme-adaptive. */
+  :root {
+    --bg: #e2ded3;
+    --surface: #f3f0e8;
+    --ink: #2a2017;
+    --ink-soft: #6b5c48;
+    --accent: #1c1611;
+    --line: rgba(42, 32, 23, 0.15);
+    --natal-bg: #e9efe7;
+    --natal-ink: #3a5a40;
+    --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  .topo-festivo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 20px;
+    background: var(--natal-bg);
+    padding: 8px max(20px, env(safe-area-inset-right, 0px)) 8px max(20px, env(safe-area-inset-left, 0px));
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+  }
+  .natal-msg {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--natal-ink);
+  }
+  .natal-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  .verso-topo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--natal-ink);
+    text-align: right;
+  }
+  .verso-topo span { display: block; font-style: normal; font-size: 0.7rem; opacity: 0.8; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 2px;
+    gap: 16px;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wordmark img {
+    height: 140px;
+    width: auto;
+    max-width: 80vw;
+    display: block;
+  }
+  .nav { display: flex; align-items: center; gap: 24px; }
+  .nav a { text-decoration: none; font-weight: 500; font-size: 0.92rem; }
+  .nav a:not(.nav-cta) { display: none; }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--surface);
+    padding: 10px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 4px;
+  }
+  .cart-icon { width: 22px; height: 22px; }
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: var(--accent);
+    color: var(--surface);
+    font-size: 0.62rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+  @media (min-width: 640px) {
+    .nav a:not(.nav-cta) { display: inline; }
+  }
+  @media (max-width: 480px) {
+    .wordmark img { height: 80px; }
+    .nav-cta { padding: 8px 14px; font-size: 0.82rem; }
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .hero-text { flex: 1 1 320px; min-width: 0; }
+  .hero-foto {
+    flex: 1 1 320px;
+    min-width: 0;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hero-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 40%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 42%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 42%, black 100%);
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.08;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .hero-sub {
+    max-width: 48ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  /* Product grid */
+  .pecas { padding-block: 40px 64px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    gap: 12px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.6rem;
+    margin: 0;
+  }
+  .count {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 24px; }
+  .tab {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  }
+  .card { min-width: 0; }
+  .photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--surface);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo svg { width: 46%; height: auto; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(243, 240, 232, 0.85);
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .photo-arrow-left { left: 8px; }
+  .photo-arrow-right { right: 8px; }
+  .photo .placeholder-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.55;
+  }
+  .badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--accent);
+    color: var(--surface);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    padding: 6px 14px;
+  }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 14px 0 4px;
+  }
+  .price-main { font-weight: 600; margin: 0; }
+  .price-pix { margin: 2px 0 10px; color: var(--ink-soft); font-size: 0.88rem; }
+  .buy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .card-acoes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 8px; }
+  .sold-label {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .cartao-brick { margin-top: 10px; min-height: 40px; }
+  .cartao-status {
+    margin: 10px 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .cartao-status.ok { color: #2e7d32; }
+  .cartao-status.erro { color: #b3261e; }
+  .cartao-status.espera { color: var(--ink-soft); }
+
+  /* Sobre */
+  .sobre { padding-block: 40px 72px; border-top: 1px solid var(--line); }
+  .sobre h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.6rem;
+    margin: 0 0 16px;
+  }
+  .sobre p { max-width: 56ch; color: var(--ink-soft); }
+
+  /* Personalizar tábua */
+  .personalizar { padding-block: 0 56px; }
+  .personalizar h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.6rem;
+    margin: 0 0 10px;
+  }
+  .personalizar-sub { color: var(--ink-soft); max-width: 60ch; margin: 0 0 28px; }
+  .personalizar-area { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .tabua-preview {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 360px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto;
+    background:
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(to bottom, rgba(40, 20, 8, 0.07) 0px, rgba(40, 20, 8, 0.07) 1px, transparent 1px, transparent 11px),
+      linear-gradient(to bottom,
+        #6f3d20 0%, #6f3d20 12%,
+        #e9cfa1 12%, #e9cfa1 30%,
+        #7c4a28 30%, #7c4a28 40%,
+        #f0dab5 40%, #f0dab5 60%,
+        #6f3d20 60%, #6f3d20 70%,
+        #e9cfa1 70%, #e9cfa1 88%,
+        #7c4a28 88%, #7c4a28 100%
+      );
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(28, 22, 17, 0.28), 0 2px 6px rgba(28, 22, 17, 0.18);
+  }
+  .lupa-lens {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 8px 20px rgba(28, 22, 17, 0.4);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 15;
+    background: var(--surface);
+  }
+  .lupa-lens[hidden] { display: none; }
+  .lupa-conteudo { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; }
+  .lupa-clone { pointer-events: none; }
+  .lupa-clone .ponto { display: none !important; }
+  .ponto {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background: rgba(243, 240, 232, 0.55);
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    padding: 0;
+  }
+  .ponto.active { background: transparent; border-color: transparent; }
+  .ponto-tl { top: 14%; left: 14%; }
+  .ponto-tr { top: 14%; left: 86%; }
+  .ponto-center { top: 50%; left: 50%; }
+  .ponto-bl { top: 86%; left: 14%; }
+  .ponto-br { top: 86%; left: 86%; }
+  .logo-gravacao {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .logo-gravacao.modo-nome { width: max-content; height: auto; }
+  .logo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.35) contrast(1.5);
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    clip-path: inset(0 100% 0 0);
+  }
+  .nome-gravado {
+    display: block;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+    color: #2a1608;
+    opacity: 0.88;
+    mix-blend-mode: multiply;
+    clip-path: inset(0 100% 0 0);
+  }
+  .nome-gravado.fonte-fraunces { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.1rem; }
+  .nome-gravado.fonte-script { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.5rem; }
+  .nome-gravado.fonte-playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 1.15rem; }
+  .nome-gravado.fonte-sans { font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; }
+  .logo-gravacao.gravacao-canto .nome-gravado.fonte-fraunces { font-size: 0.8rem; }
+  .logo-gravacao.gravacao-canto .nome-gravado.fonte-script { font-size: 1.05rem; }
+  .logo-gravacao.gravacao-canto .nome-gravado.fonte-playfair { font-size: 0.82rem; }
+  .logo-gravacao.gravacao-canto .nome-gravado.fonte-sans { font-size: 0.65rem; }
+  .logo-preview.gravando, .nome-gravado.gravando { clip-path: inset(0 0% 0 0); }
+  .laser-linha {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 0;
+    width: 2px;
+    background: #ff3b3b;
+    box-shadow: 0 0 8px 2px rgba(255, 59, 59, 0.85);
+    opacity: 0;
+  }
+  .laser-linha.ativa { opacity: 1; left: calc(100% - 2px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-preview.gravando, .nome-gravado.gravando { animation: laser-reveal 1.6s linear; }
+    .laser-linha.ativa { animation: laser-mover 1.6s linear; }
+  }
+  @keyframes laser-reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0% 0 0); }
+  }
+  @keyframes laser-mover {
+    from { left: 0; opacity: 1; }
+    to { left: calc(100% - 2px); opacity: 1; }
+  }
+  .personalizar-controles { flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px; }
+  .upload-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--surface);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+  }
+  .personalizar-hint { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .modo-tabs, .fonte-tabs { margin: 0; }
+  .avancar-btn {
+    border: none;
+    font-family: var(--font-body);
+    margin-top: 4px;
+  }
+  .avancar-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .upload-label.btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .voltar-btn {
+    align-self: flex-start;
+    border: none;
+    background: none;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+    margin: 0 0 4px;
+  }
+  .produto-preview-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+  .produtos-escolha { display: flex; flex-wrap: wrap; gap: 10px; }
+  .produto-escolha-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 76px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .produto-escolha-btn.active { border-color: var(--accent); background: var(--bg); }
+  .produto-escolha-btn img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+  .produto-escolha-sem-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #c99a63, #a97c45);
+  }
+  .produto-escolha-btn span { font-size: 0.66rem; color: var(--ink-soft); text-align: center; line-height: 1.2; }
+
+  .checkout-pix {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .checkout-pix h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .pix-chave-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 8px 8px 16px;
+    font-size: 0.85rem;
+  }
+  .copiar-btn {
+    border: none;
+    background: var(--accent);
+    color: var(--surface);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-family: var(--font-body);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pix-qrcode {
+    width: 170px;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+  .pix-qrcode img, .pix-qrcode canvas, .pix-qrcode table { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
+  .pix-parcelado-aviso { margin: 0; font-size: 0.74rem; color: var(--ink-soft); text-align: center; }
+  .checkout-campos input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+
+  /* Modal de resumo do pedido */
+  .pedido-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  }
+  .pedido-modal[hidden] { display: none; }
+  .pedido-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 22, 17, 0.55);
+  }
+  .pedido-modal-panel {
+    position: relative;
+    background: var(--bg);
+    border-radius: 14px;
+    max-width: 380px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .pedido-modal-scroll {
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pedido-modal-panel h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+  }
+  .pedido-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .pedido-modal-foto { position: relative; width: 100%; margin: 0 0 4px; cursor: zoom-in; }
+  .pedido-modal-foto .tabua-preview { max-width: 100%; }
+  .pedido-modal-produto { margin: 0; font-weight: 600; }
+  .pedido-modal-valor { margin: 0 0 4px; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+
+  .cart-itens { display: flex; flex-direction: column; gap: 10px; }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .cart-item-info { min-width: 0; }
+  .cart-item-nome { margin: 0; font-weight: 600; font-size: 0.92rem; }
+  .cart-item-variante { font-weight: 400; color: var(--ink-soft); }
+  .cart-item-preco { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .cart-item-remover {
+    border: none;
+    background: var(--surface);
+    color: var(--ink-soft);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cart-vazio { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+  .cart-total { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; }
+  .cart-acoes { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .frete-calc { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+  .frete-label { font-size: 0.85rem; font-weight: 600; }
+  .frete-row { display: flex; gap: 8px; }
+  .frete-row input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+  .frete-resultado { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .frete-resultado strong { color: var(--ink); }
+  .presente-opcao { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+  .presente-check { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; }
+  .presente-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .presente-campos { display: flex; flex-direction: column; gap: 8px; }
+  .presente-campos input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+  .presente-campos textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    resize: vertical;
+  }
+  .nome-input-wrap input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+
+  /* Depoimentos */
+  .depoimentos { padding-block: 0 64px; }
+  .depoimentos h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.6rem;
+    margin: 0 0 20px;
+  }
+  .depoimentos-track-wrap { overflow: hidden; }
+  .depoimentos-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: depoimentos-scroll 32s linear infinite;
+  }
+  .depoimentos-track-wrap:hover .depoimentos-track { animation-play-state: paused; }
+  @keyframes depoimentos-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .depoimento-card {
+    flex: 0 0 auto;
+    width: 260px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(28, 22, 17, 0.06);
+  }
+  .depoimento-card p { margin: 0 0 12px; font-size: 0.92rem; }
+  .depoimento-card .autor {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .depoimentos-track { animation: none; }
+    .depoimentos-track-wrap { overflow-x: auto; }
+  }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 28px; }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .insta {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insta-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .muted { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+
+  /* Floating WhatsApp */
+  .whatsapp-float {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right, 0px));
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    z-index: 30;
+  }
+  .whatsapp-float svg { width: 28px; height: 28px; }
+
+  /* Cookie banner */
+  .cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 16px max(20px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .cookie-banner p { margin: 0; font-size: 0.85rem; max-width: 60ch; }
+  .cookie-banner button {
+    background: var(--accent);
+    color: var(--surface);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cookie-banner button:focus-visible,
+  .nav-cta:focus-visible,
+  .buy-link:focus-visible,
+  .whatsapp-float:focus-visible,
+  .photo-arrow:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Product modal */
+  .product-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  }
+  .product-modal[hidden] { display: none; }
+  .product-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 22, 17, 0.55);
+  }
+  .product-modal-panel {
+    position: relative;
+    background: var(--bg);
+    border-radius: 10px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .product-modal-panel { grid-template-columns: 1fr 1fr; }
+  }
+  .product-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .product-modal-photo { padding: 6px; background: var(--surface); }
+  .product-modal-photo .photo { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--line); }
+  .product-modal-info { padding: 24px; display: flex; flex-direction: column; gap: 2px; }
+  .product-modal-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+  .modal-descricao { color: var(--ink-soft); margin: 0 0 10px; }
+  .modal-detalhes { grid-column: 1 / -1; padding: 8px 24px 28px; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.6; }
+  .modal-detalhes h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; margin: 18px 0 4px; }
+  .modal-detalhes h5 { font-size: 0.95rem; font-weight: 600; margin: 20px 0 6px; }
+  .modal-detalhes p { margin: 0 0 10px; color: var(--ink-soft); }
+  .modal-detalhes .detalhes-lead { font-style: italic; color: var(--ink); }
+  .modal-detalhes ul { margin: 0 0 10px; padding-left: 20px; color: var(--ink-soft); }
+  .modal-detalhes li { margin-bottom: 4px; }
+  .modal-detalhes .detalhes-fecho { margin-top: 18px; color: var(--ink); font-weight: 500; }
+  .modal-obs { font-size: 0.8rem; color: var(--ink-soft); font-style: italic; margin: 0 0 16px; }
+  .modal-variantes { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .variante-pill {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .variante-pill.active { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .modal-qty { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.9rem; }
+  .qty-control { display: flex; align-items: center; gap: 10px; }
+  .qty-control button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .qty-control span { min-width: 1.2em; text-align: center; font-weight: 600; }
+  .modal-price-main { font-size: 1.2rem; font-weight: 600; margin: 4px 0 0; }
+  .modal-price-pix { margin: 2px 0; color: var(--ink-soft); font-size: 0.9rem; }
+  .modal-price-parcelado { margin: 0 0 6px; color: var(--ink-soft); font-size: 0.85rem; }
+  .modal-card-brands { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; }
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    font-family: var(--font-body);
+    line-height: 1;
+  }
+  .card-badge.visa { background: #1a1f71; }
+  .card-badge.elo { background: #000; text-transform: lowercase; font-style: italic; font-weight: 700; }
+  .card-badge.amex { background: #2e77bb; }
+  .card-badge.master {
+    background: #fff;
+    border: 1px solid var(--line);
+    width: 34px;
+    height: 22px;
+    position: relative;
+    padding: 0;
+  }
+  .mc-circle { width: 13px; height: 13px; border-radius: 50%; position: absolute; top: 50%; transform: translateY(-50%); }
+  .mc-circle-left { background: #eb001b; left: 7px; }
+  .mc-circle-right { background: #f79e1b; left: 14px; mix-blend-mode: multiply; }
+
+  @keyframes card-pulo {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(-12px); }
+    100% { transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { cursor: pointer; }
+    .card:hover { animation: card-pulo 0.35s ease; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topo-festivo">
+  <p class="natal-msg">
+    <svg class="natal-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 2v20M12 6l-5 4M12 6l5 4M12 11l-6 5M12 11l6 5M12 16l-4 3M12 16l4 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    Peças perfeitas pra presentear no Natal — feitas sob encomenda, garanta a sua com antecedência.
+  </p>
+  <p class="verso-topo">"Porque hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor."<span>— Lucas 2:11</span></p>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="wordmark"><img src="assets/logo.jpg" alt="JC Estúdio"></a>
+    <nav class="nav">
+      <a href="#pecas">Peças</a>
+      <a href="#sobre">Sobre</a>
+      <button type="button" class="cart-btn" id="cart-btn" aria-label="Ver carrinho">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1.4" fill="currentColor"/>
+          <path d="M2.5 3h2.2l1.1 4M5.8 7l1.6 7.6a1.6 1.6 0 0 0 1.57 1.3h8.2a1.6 1.6 0 0 0 1.57-1.27L20.5 7H5.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+      <a class="nav-cta" id="nav-whatsapp" href="#" target="_blank" rel="noopener">Comprar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap" id="top">
+  <div class="hero-text">
+    <p class="eyebrow">Feitas à mão · Madeira maciça</p>
+    <h1>Peças em madeira para mudar seu ambiente.</h1>
+    <p class="hero-sub">Tábuas, bandejas e objetos em madeira maciça, feitos à mão no nosso ateliê. Veja as peças disponíveis abaixo e garanta a sua direto pelo WhatsApp.</p>
+  </div>
+  <div class="hero-foto">
+    <img src="assets/banner-pecas.jpg" alt="Tábua JC Estúdio sobre a mesa">
+  </div>
+</section>
+
+<section class="pecas wrap" id="pecas">
+  <div class="section-head">
+    <h2>Peças disponíveis</h2>
+    <span class="count" id="product-count"></span>
+  </div>
+  <div class="tabs" id="product-tabs">
+    <button type="button" class="tab active" data-categoria="todos">Todas</button>
+    <button type="button" class="tab" data-categoria="pecas">Peças pequenas</button>
+    <button type="button" class="tab" data-categoria="tabuas">Tábuas</button>
+    <button type="button" class="tab" data-categoria="moveis">Móveis</button>
+    <button type="button" class="tab" data-categoria="conjuntos">Conjuntos</button>
+  </div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<section class="sobre wrap" id="sobre">
+  <h2>Sobre o ateliê</h2>
+  <p>No JC Estúdio, transformamos madeira em peças que unem beleza, funcionalidade e personalidade. Somos especializados em tábuas de carne e peças personalizadas, desenvolvidas com cuidado na escolha dos materiais, acabamento e atenção a cada detalhe. Criamos peças para tornar seus momentos à mesa ainda mais especiais.</p>
+</section>
+
+<!-- PERSONALIZAR: oculto temporariamente a pedido. Para voltar, apague o "hidden" e o style="display:none" desta linha. -->
+<section class="personalizar wrap" id="personalizar" hidden style="display:none">
+  <h2>Personalize sua tábua com a sua logo</h2>
+  <p class="personalizar-sub">Envie a logo da sua empresa ou escreva um nome, escolha a posição, veja como fica na sua tábua escolhida e finalize pelo WhatsApp.</p>
+
+  <div class="personalizar-area" id="personalizar-step1">
+    <div class="tabua-preview" id="tabua-preview">
+      <button type="button" class="ponto ponto-tl" data-pos="top-left" aria-label="Canto superior esquerdo"></button>
+      <button type="button" class="ponto ponto-tr" data-pos="top-right" aria-label="Canto superior direito"></button>
+      <button type="button" class="ponto ponto-center active" data-pos="center" aria-label="Centro"></button>
+      <button type="button" class="ponto ponto-bl" data-pos="bottom-left" aria-label="Canto inferior esquerdo"></button>
+      <button type="button" class="ponto ponto-br" data-pos="bottom-right" aria-label="Canto inferior direito"></button>
+      <div class="logo-gravacao" id="logo-gravacao" hidden>
+        <img class="logo-preview" id="logo-preview" alt="Pré-visualização da sua logo" hidden>
+        <span class="nome-gravado fonte-fraunces" id="nome-gravado" hidden></span>
+        <div class="laser-linha" id="laser-linha"></div>
+      </div>
+    </div>
+    <div class="personalizar-controles">
+      <div class="tabs modo-tabs" id="personalizar-modo">
+        <button type="button" class="tab active" data-modo="logo">Logo</button>
+        <button type="button" class="tab" data-modo="nome">Nome</button>
+      </div>
+      <label class="upload-label" for="logo-upload" id="upload-wrapper">
+        <input type="file" id="logo-upload" accept="image/*" hidden>
+        <span id="upload-label-text">Enviar minha logo</span>
+      </label>
+      <div class="nome-input-wrap" id="nome-input-wrap" hidden>
+        <input type="text" id="nome-input" maxlength="24" placeholder="Digite o nome ou texto">
+      </div>
+      <div class="tabs fonte-tabs" id="fonte-tabs" hidden>
+        <button type="button" class="tab active" data-fonte="fraunces">Clássica</button>
+        <button type="button" class="tab" data-fonte="script">Script</button>
+        <button type="button" class="tab" data-fonte="playfair">Elegante</button>
+        <button type="button" class="tab" data-fonte="sans">Moderna</button>
+      </div>
+      <p class="personalizar-hint">Clique num dos pontos na tábua pra escolher a posição.</p>
+      <button type="button" class="upload-label avancar-btn" id="avancar-btn" disabled>Avançar →</button>
+    </div>
+  </div>
+
+  <div class="personalizar-area" id="personalizar-step2" hidden>
+    <div class="tabua-preview produto-preview-foto" id="produto-preview-foto">
+      <img id="produto-preview-img" alt="" hidden>
+    </div>
+    <div class="personalizar-controles">
+      <button type="button" class="voltar-btn" id="voltar-step1">← Voltar</button>
+      <p class="personalizar-hint">Escolha a tábua em que sua personalização vai entrar:</p>
+      <div class="produtos-escolha" id="produtos-escolha"></div>
+      <button type="button" class="upload-label avancar-btn" id="avancar-pagamento-btn" disabled>Avançar para pagamento →</button>
+    </div>
+  </div>
+</section>
+
+<div class="pedido-modal" id="pedido-modal" hidden>
+  <div class="pedido-modal-backdrop" id="pedido-modal-backdrop"></div>
+  <div class="pedido-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pedido-modal-titulo">
+    <button type="button" class="pedido-modal-close" id="pedido-modal-close" aria-label="Fechar">×</button>
+    <div class="pedido-modal-scroll">
+      <h3 id="pedido-modal-titulo">Resumo do pedido</h3>
+      <div class="pedido-modal-foto" id="pedido-modal-foto-slot"></div>
+      <p class="personalizar-hint">🔍 Passe o mouse na imagem para ver a logo ampliada.</p>
+      <p class="pedido-modal-produto" id="pedido-modal-produto"></p>
+      <p class="pedido-modal-valor" id="pedido-modal-valor"></p>
+
+      <button type="button" class="upload-label btn-outline" id="pedido-add-cart">Adicionar ao carrinho e continuar comprando</button>
+      <button type="button" class="upload-label" id="pedido-finalizar-compra">Adicionar e finalizar compra</button>
+
+      <div class="frete-calc">
+        <label class="frete-label" for="pedido-cep">Calcular frete (CEP)</label>
+        <div class="frete-row">
+          <input type="text" id="pedido-cep" placeholder="00000-000" maxlength="9" inputmode="numeric">
+          <button type="button" class="copiar-btn" id="pedido-calcular-frete">Calcular</button>
+        </div>
+        <p class="frete-resultado" id="pedido-frete-resultado" hidden></p>
+      </div>
+
+      <div class="presente-opcao">
+        <label class="presente-check">
+          <input type="checkbox" id="pedido-presente-check">
+          É um presente?
+        </label>
+        <div class="presente-campos" id="pedido-presente-campos" hidden>
+          <input type="text" id="pedido-presente-nome" placeholder="Nome de quem vai receber">
+          <textarea id="pedido-presente-cartao" rows="3" placeholder="Mensagem do cartão (opcional)"></textarea>
+        </div>
+      </div>
+
+      <p class="personalizar-hint">Ou pague só esta peça agora:</p>
+      <div class="checkout-pix">
+        <h4>Pagamento via Pix</h4>
+        <div class="pix-qrcode" id="pix-qrcode"></div>
+        <p class="pix-parcelado-aviso">Seu banco pode oferecer Pix parcelado ao ler este QR Code ou usar a chave — essa opção depende do seu banco, não da nossa loja.</p>
+        <div class="pix-chave-row">
+          <span id="pix-chave-texto">jonatancandeia@hotmail.com</span>
+          <button type="button" class="copiar-btn" id="copiar-pix">Copiar chave</button>
+        </div>
+        <div class="checkout-campos">
+          <input type="text" id="cliente-nome" placeholder="Seu nome">
+        </div>
+        <a class="buy-link" id="finalizar-whatsapp" target="_blank" rel="noopener" hidden>Já fiz o Pix — enviar pedido →</a>
+        <p class="personalizar-hint">Após pagar, clique no botão acima pra nos avisar no WhatsApp com os detalhes do pedido e enviar o comprovante.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="depoimentos wrap" id="depoimentos">
+  <h2>O que dizem</h2>
+  <div class="depoimentos-track-wrap">
+    <div class="depoimentos-track" id="depoimentos-track"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="insta" href="https://www.instagram.com/estudio.jonatancandeias" target="_blank" rel="noopener">
+      <svg class="insta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="4.6" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/>
+      </svg>
+      @estudio.jonatancandeias
+    </a>
+    <p class="muted">© <span id="year"></span> JC Estúdio</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" id="float-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 4C9.4 4 4 9.4 4 16c0 2.2.6 4.3 1.7 6.1L4 28l6.1-1.6c1.7.9 3.7 1.5 5.9 1.5 6.6 0 12-5.4 12-12S22.6 4 16 4z" fill="#fff"/>
+    <path d="M16 6.2c-5.4 0-9.8 4.4-9.8 9.8 0 1.9.5 3.7 1.5 5.2l.2.4-1 3.7 3.8-1 .4.2c1.5.9 3.2 1.4 4.9 1.4 5.4 0 9.8-4.4 9.8-9.8S21.4 6.2 16 6.2z" fill="#25D366"/>
+    <path d="M12.3 10.6c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.5.9 3 .8 3.5.7.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.6-.9-2.2z" fill="#fff"/>
+  </svg>
+</a>
+
+<div class="product-modal" id="product-modal" hidden>
+  <div class="product-modal-backdrop" id="product-modal-backdrop"></div>
+  <div class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+    <button type="button" class="product-modal-close" id="product-modal-close" aria-label="Fechar">×</button>
+    <div class="product-modal-photo" id="modal-photo-wrap"></div>
+    <div class="product-modal-info">
+      <h3 id="modal-nome"></h3>
+      <p class="modal-descricao" id="modal-descricao"></p>
+      <p class="modal-obs">Peça feita sob encomenda. A madeira é natural — tom e veio podem variar de peça para peça.</p>
+      <div class="modal-variantes" id="modal-variantes" hidden></div>
+      <div class="modal-qty">
+        <span>Quantidade</span>
+        <div class="qty-control">
+          <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
+          <span id="qty-valor">1</span>
+          <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+      <p class="modal-price-main" id="modal-price-main"></p>
+      <p class="modal-price-pix" id="modal-price-pix"></p>
+      <p class="modal-price-parcelado" id="modal-price-parcelado"></p>
+      <div class="modal-card-brands" aria-label="Cartões aceitos">
+        <span class="card-badge visa">VISA</span>
+        <span class="card-badge master" aria-hidden="true"><span class="mc-circle mc-circle-left"></span><span class="mc-circle mc-circle-right"></span></span>
+        <span class="card-badge elo">elo</span>
+        <span class="card-badge amex">AMEX</span>
+      </div>
+      <button type="button" class="upload-label modal-add-cart" id="modal-add-cart">Adicionar ao carrinho</button>
+      <a class="buy-link" id="modal-buy-link" target="_blank" rel="noopener">Comprar no WhatsApp →</a>
+      <button type="button" class="buy-link" id="modal-cartao-btn" hidden>Pagar com cartão →</button>
+      <div id="modal-cartao-brick" class="cartao-brick" hidden></div>
+      <p class="cartao-status" id="modal-cartao-status" hidden></p>
+      <span class="sold-label" id="modal-sold-label" hidden>Indisponível no momento</span>
+    </div>
+    <div class="modal-detalhes" id="modal-detalhes" hidden></div>
+  </div>
+</div>
+
+<div class="pedido-modal cart-modal" id="cart-modal" hidden>
+  <div class="pedido-modal-backdrop" id="cart-modal-backdrop"></div>
+  <div class="pedido-modal-panel" role="dialog" aria-modal="true" aria-labelledby="cart-modal-titulo">
+    <button type="button" class="pedido-modal-close" id="cart-modal-close" aria-label="Fechar">×</button>
+    <div class="pedido-modal-scroll">
+      <h3 id="cart-modal-titulo">Seu carrinho</h3>
+      <div class="cart-itens" id="cart-itens"></div>
+      <p class="cart-vazio" id="cart-vazio">Seu carrinho está vazio.</p>
+      <p class="cart-total" id="cart-total" hidden></p>
+
+      <div class="frete-calc" id="cart-frete-calc" hidden>
+        <label class="frete-label" for="cart-cep">Calcular frete (CEP)</label>
+        <div class="frete-row">
+          <input type="text" id="cart-cep" placeholder="00000-000" maxlength="9" inputmode="numeric">
+          <button type="button" class="copiar-btn" id="cart-calcular-frete">Calcular</button>
+        </div>
+        <p class="frete-resultado" id="cart-frete-resultado" hidden></p>
+      </div>
+
+      <div class="presente-opcao" id="cart-presente-opcao" hidden>
+        <label class="presente-check">
+          <input type="checkbox" id="cart-presente-check">
+          É um presente?
+        </label>
+        <div class="presente-campos" id="cart-presente-campos" hidden>
+          <input type="text" id="cart-presente-nome" placeholder="Nome de quem vai receber">
+          <textarea id="cart-presente-cartao" rows="3" placeholder="Mensagem do cartão (opcional)"></textarea>
+        </div>
+      </div>
+
+      <div class="cart-acoes" id="cart-acoes" hidden>
+        <a class="buy-link" id="cart-whatsapp" target="_blank" rel="noopener">Finalizar no WhatsApp →</a>
+        <button type="button" class="upload-label" id="cart-pix-btn">Pagar com Pix</button>
+      </div>
+      <div class="checkout-pix" id="cart-checkout-pix" hidden>
+        <h4>Pagamento via Pix</h4>
+        <div class="pix-qrcode" id="cart-pix-qrcode"></div>
+        <p class="pix-parcelado-aviso">Seu banco pode oferecer Pix parcelado ao ler este QR Code ou usar a chave — essa opção depende do seu banco, não da nossa loja.</p>
+        <div class="pix-chave-row">
+          <span id="cart-pix-chave-texto">jonatancandeia@hotmail.com</span>
+          <button type="button" class="copiar-btn" id="cart-copiar-pix">Copiar chave</button>
+        </div>
+        <div class="checkout-campos">
+          <input type="text" id="cart-cliente-nome" placeholder="Seu nome">
+        </div>
+        <a class="buy-link" id="cart-finalizar-whatsapp" target="_blank" rel="noopener" hidden>Já fiz o Pix — enviar pedido →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cookie-banner" id="cookie-banner" hidden>
+  <p>Ao navegar por este site você aceita o uso de cookies para melhorar sua experiência.</p>
+  <button id="cookie-ok">Entendi</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<script>
+  var WHATSAPP_NUMERO = "5527999142769";
+  var MP_PUBLIC_KEY = "APP_USR-d348486b-02b9-476f-a2aa-2be330203a6a";
+  var mpInstance = null;
+  function getMp() {
+    if (!mpInstance && window.MercadoPago) {
+      mpInstance = new MercadoPago(MP_PUBLIC_KEY, { locale: "pt-BR" });
+    }
+    return mpInstance;
+  }
+
+  var cartaoBrickAtual = null;
+
+  function renderizarCartaoBrick(containerEl, statusEl, valor, descricao) {
+    var mp = getMp();
+    if (!mp) {
+      statusEl.hidden = false;
+      statusEl.className = "cartao-status erro";
+      statusEl.textContent = "Não foi possível carregar o pagamento por cartão agora. Tente novamente em um instante.";
+      return;
+    }
+
+    if (cartaoBrickAtual) {
+      cartaoBrickAtual.unmount();
+      cartaoBrickAtual = null;
+    }
+    containerEl.innerHTML = "";
+    statusEl.hidden = true;
+    statusEl.textContent = "";
+
+    var bricksBuilder = mp.bricks();
+    bricksBuilder.create("payment", containerEl.id, {
+      initialization: { amount: valor },
+      customization: {
+        paymentMethods: { creditCard: "all", debitCard: "all" }
+      },
+      callbacks: {
+        onReady: function () {},
+        onError: function (erro) {
+          statusEl.hidden = false;
+          statusEl.className = "cartao-status erro";
+          statusEl.textContent = "Erro no formulário de pagamento. Verifique os dados do cartão.";
+        },
+        onSubmit: function (dados) {
+          var formData = dados.formData;
+          statusEl.hidden = false;
+          statusEl.className = "cartao-status espera";
+          statusEl.textContent = "Processando pagamento...";
+
+          return fetch("/api/pagar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              token: formData.token,
+              issuer_id: formData.issuer_id,
+              payment_method_id: formData.payment_method_id,
+              installments: formData.installments,
+              payer: formData.payer,
+              transaction_amount: valor,
+              description: descricao
+            })
+          })
+            .then(function (resp) { return resp.json(); })
+            .then(function (resultado) {
+              if (resultado.status === "approved") {
+                statusEl.className = "cartao-status ok";
+                statusEl.textContent = "Pagamento aprovado! Em breve entraremos em contato pelo WhatsApp para confirmar os detalhes do pedido.";
+                containerEl.hidden = true;
+              } else if (resultado.status === "in_process" || resultado.status === "pending") {
+                statusEl.className = "cartao-status espera";
+                statusEl.textContent = "Pagamento em análise. Avisaremos quando for aprovado.";
+              } else {
+                statusEl.className = "cartao-status erro";
+                statusEl.textContent = "Pagamento não aprovado (" + (resultado.status_detail || resultado.status) + "). Tente outro cartão ou forma de pagamento.";
+              }
+            })
+            .catch(function () {
+              statusEl.className = "cartao-status erro";
+              statusEl.textContent = "Não conseguimos confirmar o pagamento agora. Tente novamente.";
+            });
+        }
+      }
+    }).then(function (controller) {
+      cartaoBrickAtual = controller;
+    });
+  }
+
+  var produtos = [
+    { nome: "Vaso Solitário", preco: 55, disponivel: true, categoria: "pecas", fotos: ["assets/vaso-solitario-1.jpg", "assets/vaso-solitario-2.jpg"], descricao: "Vaso solitário com base em madeira maciça, 100mm x 100mm x 35mm, e tubo de vidro para uma única flor. R$ 55,00 à vista." },
+    { nome: "Vaso Wood Flower", preco: 70, disponivel: true, categoria: "pecas", fotos: ["assets/vaso-wood-flower-3.jpg", "assets/vaso-wood-flower-1.jpg", "assets/vaso-wood-flower-2.jpg"], tabuaGenerica: true, descricao: "Vasinho em madeira de jatobá maciça com furo central para uma flor, uma peça delicada e minimalista para mesas e estantes." },
+    { nome: "Conjunto Jatobá", preco: 550, disponivel: true, categoria: "conjuntos", categoriasExtra: ["tabuas"], detalhes: "ipe", fotos: ["assets/conjunto-jatoba-1.jpg"], descricao: "Conjunto com 2 tábuas em madeira de jatobá — uma lisa e outra com canaleta — perfeitas para cortar e servir. R$ 550,00 o conjunto." },
+    { nome: "Tábua Jatobá", preco: 384, disponivel: true, categoria: "tabuas", detalhes: "tabuaJatoba", fotos: ["assets/tabua-jatoba-1.jpg", "assets/tabua-jatoba-2.jpg"], descricao: "Tábua de corte em madeira de jatobá maciça, com canaleta para reter os líquidos. R$ 384,00 à vista." },
+    { nome: "Tábua Roxinha", preco: 192, disponivel: true, categoria: "tabuas", detalhes: "tabuaRoxinha", whatsappNoCard: true,
+      fotos: [
+        "assets/tabua-roxinha-1.jpg",
+        "assets/tabua-roxinha-2.jpg",
+        "assets/tabua-roxinha-3.jpg",
+        "assets/tabua-roxinha-4.jpg"
+      ],
+      descricao: "Tábua de corte em madeira de roxinho maciça, com canaleta para reter os líquidos. R$ 192,00 à vista."
+    },
+    { nome: "Conjunto Roxinha", preco: 310, disponivel: true, categoria: "conjuntos", categoriasExtra: ["tabuas"], detalhes: "conjuntoRoxinha", fotos: ["assets/conjunto-roxinha-1.jpg", "assets/conjunto-roxinha-2.jpg"], descricao: "Conjunto com tábua de carne (com canaleta) e tábua de queijo em madeira roxinha (purpleheart). R$ 310,00 o conjunto." },
+    { nome: "Cadeira Oval Confort", preco: 650, disponivel: false, categoria: "moveis",
+      fotos: [
+        "assets/cadeira-oval-confort-1.jpg",
+        "assets/cadeira-oval-confort-2.jpg",
+        "assets/cadeira-oval-confort-3.jpg",
+        "assets/cadeira-oval-confort-4.jpg",
+        "assets/cadeira-oval-confort-5.jpg",
+        "assets/cadeira-oval-confort-6.jpg"
+      ],
+      variantes: [
+        { nome: "Sem futon", preco: 650 },
+        { nome: "Com futon", preco: 875 }
+      ],
+      descricao: "A cadeira que trás conforto e sofisticação para sua casa, podendo levar contigo para qualquer lugar."
+    }
+  ];
+
+  var depoimentos = [
+    { texto: "Comprei uma tábua para presentear minha mãe e ficou linda, acabamento impecável.", autor: "Marina S." },
+    { texto: "Peça feita com muito capricho, superou minhas expectativas.", autor: "Rafael T." },
+    { texto: "Atendimento rápido pelo WhatsApp e entrega no prazo combinado.", autor: "Camila O." },
+    { texto: "A madeira tem um acabamento maravilhoso, dá pra sentir a qualidade.", autor: "Juliana P." },
+    { texto: "Virou peça de decoração aqui em casa, todo mundo pergunta onde comprei.", autor: "Bruno A." }
+  ];
+
+  function montarDepoimentos() {
+    var track = document.getElementById("depoimentos-track");
+    var cardsHtml = depoimentos.map(function (d) {
+      return '<div class="depoimento-card"><p>"' + d.texto + '"</p><p class="autor">' + d.autor + '</p></div>';
+    }).join("");
+    track.innerHTML = cardsHtml + cardsHtml;
+  }
+
+  function formatarPreco(valor) {
+    return valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function linkWhatsapp(mensagem) {
+    return "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensagem);
+  }
+
+  function calcularFrete(cepTexto) {
+    var digitos = cepTexto.replace(/\D/g, "");
+    if (digitos.length !== 8) return null;
+
+    var n3 = parseInt(digitos.substring(0, 3), 10);
+    var n2 = parseInt(digitos.substring(0, 2), 10);
+
+    if (n3 >= 290 && n3 <= 291) {
+      return { regiao: "Vila Velha / Grande Vitória", preco: 15, prazo: "2 a 4 dias úteis" };
+    }
+    if (n2 === 29) {
+      return { regiao: "Espírito Santo", preco: 25, prazo: "4 a 6 dias úteis" };
+    }
+    if (n2 <= 39) {
+      return { regiao: "Sudeste (SP/RJ/MG)", preco: 35, prazo: "5 a 8 dias úteis" };
+    }
+    return { regiao: "Resto do Brasil", preco: 55, prazo: "7 a 12 dias úteis" };
+  }
+
+  function formatarCepInput(input) {
+    input.addEventListener("input", function () {
+      var digitos = input.value.replace(/\D/g, "").substring(0, 8);
+      if (digitos.length > 5) {
+        input.value = digitos.substring(0, 5) + "-" + digitos.substring(5);
+      } else {
+        input.value = digitos;
+      }
+    });
+  }
+
+  function construirTrechoPresente(ehPresente, nomeDestinatario, mensagemCartao) {
+    if (!ehPresente) return "";
+    var trecho = "\n\nÉ um presente para: " + (nomeDestinatario || "[nome não informado]");
+    if (mensagemCartao) {
+      trecho += "\nMensagem do cartão: \"" + mensagemCartao + "\"";
+    }
+    return trecho;
+  }
+
+  var carrinho = [];
+  try {
+    var carrinhoSalvo = localStorage.getItem("jc-carrinho");
+    if (carrinhoSalvo) carrinho = JSON.parse(carrinhoSalvo);
+  } catch (e) {}
+
+  function salvarCarrinho() {
+    try { localStorage.setItem("jc-carrinho", JSON.stringify(carrinho)); } catch (e) {}
+  }
+
+  function adicionarAoCarrinho(nome, variante, preco, qtd) {
+    var chave = nome + (variante ? " - " + variante : "");
+    var existente = null;
+    for (var i = 0; i < carrinho.length; i++) {
+      if (carrinho[i].chave === chave) { existente = carrinho[i]; break; }
+    }
+    if (existente) {
+      existente.qtd += qtd;
+    } else {
+      carrinho.push({ chave: chave, nome: nome, variante: variante, preco: preco, qtd: qtd });
+    }
+    salvarCarrinho();
+    atualizarContadorCarrinho();
+  }
+
+  function totalCarrinho() {
+    var total = 0;
+    for (var i = 0; i < carrinho.length; i++) total += carrinho[i].preco * carrinho[i].qtd;
+    return total;
+  }
+
+  function quantidadeCarrinho() {
+    var total = 0;
+    for (var i = 0; i < carrinho.length; i++) total += carrinho[i].qtd;
+    return total;
+  }
+
+  function atualizarContadorCarrinho() {
+    var el = document.getElementById("cart-count");
+    if (!el) return;
+    var qtd = quantidadeCarrinho();
+    if (qtd > 0) {
+      el.textContent = qtd;
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function boardSvg() {
+    return '<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="10" y="10" width="100" height="140" rx="10" fill="var(--ink-soft)" opacity="0.35"/>' +
+      '<line x1="25" y1="50" x2="95" y2="50" stroke="var(--surface)" stroke-width="2" opacity="0.5"/>' +
+      '<line x1="25" y1="80" x2="95" y2="80" stroke="var(--surface)" stroke-width="2" opacity="0.5"/>' +
+      '<line x1="25" y1="110" x2="95" y2="110" stroke="var(--surface)" stroke-width="2" opacity="0.5"/>' +
+      '</svg>';
+  }
+
+  function construirFotoHtml(p) {
+    var temFotos = p.fotos && p.fotos.length > 0;
+    var fotoHtml = temFotos
+      ? '<img src="' + p.fotos[0] + '" alt="' + p.nome + '">'
+      : boardSvg();
+
+    var arrowsHtml = (temFotos && p.fotos.length > 1)
+      ? '<button type="button" class="photo-arrow photo-arrow-left" aria-label="Foto anterior" hidden>‹</button>' +
+        '<button type="button" class="photo-arrow photo-arrow-right" aria-label="Próxima foto">›</button>'
+      : "";
+
+    return '<div class="photo' + (temFotos ? " has-photo" : "") + '">' +
+      fotoHtml +
+      (p.disponivel ? "" : '<span class="badge">Indisponível</span>') +
+      (temFotos ? "" : '<span class="placeholder-tag">Substitua pela foto</span>') +
+      arrowsHtml +
+    '</div>';
+  }
+
+  function configurarCarrossel(container, fotos) {
+    if (!container || !fotos || fotos.length < 2) return;
+    var img = container.querySelector("img");
+    var idx = 0;
+    var btnLeft = container.querySelector(".photo-arrow-left");
+    var btnRight = container.querySelector(".photo-arrow-right");
+    if (btnLeft) {
+      btnLeft.addEventListener("click", function (e) {
+        e.stopPropagation();
+        idx = (idx - 1 + fotos.length) % fotos.length;
+        img.src = fotos[idx];
+        btnLeft.hidden = idx === 0;
+      });
+    }
+    if (btnRight) {
+      btnRight.addEventListener("click", function (e) {
+        e.stopPropagation();
+        idx = (idx + 1) % fotos.length;
+        img.src = fotos[idx];
+        if (btnLeft) btnLeft.hidden = idx === 0;
+      });
+    }
+  }
+
+  var categoriaAtiva = "todos";
+
+  function montarGrid() {
+    var grid = document.getElementById("product-grid");
+    var countEl = document.getElementById("product-count");
+    var lista = categoriaAtiva === "todos"
+      ? produtos
+      : produtos.filter(function (p) {
+          return p.categoria === categoriaAtiva ||
+            (p.categoriasExtra && p.categoriasExtra.indexOf(categoriaAtiva) !== -1);
+        });
+
+    grid.innerHTML = "";
+    countEl.textContent = lista.length + (lista.length === 1 ? " peça" : " peças");
+
+    lista.forEach(function (p) {
+      var card = document.createElement("div");
+      card.className = "card";
+
+      var acaoHtml;
+      if (!p.disponivel) {
+        acaoHtml = '<span class="sold-label">Indisponível no momento</span>';
+      } else if (p.variantes) {
+        acaoHtml = '<span class="buy-link">Ver opções →</span>';
+        if (p.whatsappNoCard) {
+          var msgOpcoes = "Olá! Tenho interesse na " + p.nome + " (a partir de R$ " + formatarPreco(Math.min.apply(null, p.variantes.map(function (v) { return v.preco; }))) + "). Quero saber das opções: " + p.variantes.map(function (v) { return v.nome.toLowerCase(); }).join(" ou ") + ".";
+          acaoHtml = '<div class="card-acoes">' + acaoHtml +
+            '<a class="buy-link" href="' + linkWhatsapp(msgOpcoes) + '" target="_blank" rel="noopener">Comprar no WhatsApp →</a></div>';
+        }
+      } else {
+        var mensagem = "Olá! Tenho interesse na " + p.nome + " (R$ " + formatarPreco(p.preco) + ").";
+        acaoHtml = '<a class="buy-link" href="' + linkWhatsapp(mensagem) + '" target="_blank" rel="noopener">Comprar no WhatsApp →</a>';
+      }
+
+      var precoExibido = p.variantes
+        ? Math.min.apply(null, p.variantes.map(function (v) { return v.preco; }))
+        : p.preco;
+      var prefixoPreco = p.variantes ? "A partir de " : "";
+      var precoPixHtml = p.variantes ? "" : '<p class="price-pix">R$ ' + formatarPreco(p.preco * 0.95) + ' no Pix</p>';
+
+      card.innerHTML =
+        construirFotoHtml(p) +
+        '<h3>' + p.nome + '</h3>' +
+        '<p class="price-main">' + prefixoPreco + 'R$ ' + formatarPreco(precoExibido) + '</p>' +
+        precoPixHtml +
+        acaoHtml;
+
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a.buy-link") || e.target.closest(".photo-arrow")) return;
+        abrirModal(p);
+      });
+
+      grid.appendChild(card);
+      configurarCarrossel(card.querySelector(".photo"), p.fotos);
+    });
+  }
+
+  function configurarTabs() {
+    var botoes = document.querySelectorAll("#product-tabs .tab");
+    botoes.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        categoriaAtiva = btn.getAttribute("data-categoria");
+        botoes.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        montarGrid();
+      });
+    });
+  }
+
+  var modalEl, modalPhotoWrap, modalNome, modalDescricao, modalVariantesWrap, modalPriceMain,
+    modalPricePix, modalPriceParcelado, modalBuyLink, modalCartaoBtn, modalCartaoBrick, modalCartaoStatus, modalSoldLabel, modalAddCartBtn, qtyValorEl;
+  var qtyAtual = 1;
+  var produtoModalAtual = null;
+  var varianteAtual = null;
+
+  function montarVariantes(p) {
+    if (!p.variantes) {
+      modalVariantesWrap.innerHTML = "";
+      modalVariantesWrap.hidden = true;
+      return;
+    }
+    modalVariantesWrap.hidden = false;
+    modalVariantesWrap.innerHTML = p.variantes.map(function (v, i) {
+      return '<button type="button" class="variante-pill' + (i === 0 ? " active" : "") + '" data-index="' + i + '">' + v.nome + '</button>';
+    }).join("");
+
+    var botoes = modalVariantesWrap.querySelectorAll(".variante-pill");
+    botoes.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-index"));
+        varianteAtual = p.variantes[idx];
+        botoes.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        atualizarModalPrecos();
+      });
+    });
+  }
+
+  var DETALHES_ACABAMENTO = '<h5>Acabamento</h5><p>O acabamento é 100% natural, utilizando exclusivamente óleo mineral de grau alimentício e cera de abelha. Essa combinação protege e valoriza a madeira, preservando sua textura, tonalidade e características naturais.</p>';
+  var DETALHES_COMUNS =
+    '<h5>Kit de restauração (opcional)</h5>' +
+    '<p>Para conservar a beleza das suas tábuas por muito mais tempo, você pode adicionar nosso kit de restauração, composto por:</p>' +
+    '<ul><li>Óleo mineral;</li><li>Cera de abelha;</li><li>Aplicadores;</li><li>Lixa para manutenção e renovação da superfície.</li></ul>' +
+    '<p>Um único kit permite realizar diversas restaurações, ajudando a manter suas peças bonitas e bem cuidadas ao longo dos anos.</p>' +
+    '<h5>Cuidados e conservação</h5>' +
+    '<p>Para preservar a qualidade e a durabilidade da madeira:</p>' +
+    '<ul><li>Lave sempre à mão, utilizando água e detergente neutro.</li><li>Seque imediatamente e deixe a peça em posição vertical para ventilação.</li><li>Não deixe de molho.</li><li>Não utilize lava-louças.</li><li>Evite exposição prolongada à umidade e ao calor excessivo.</li><li>Quando a madeira apresentar aspecto ressecado ou marcas de uso, aplique óleo mineral ou faça a manutenção com o kit de restauração.</li></ul>' +
+    '<p class="detalhes-fecho">Mais do que utensílios de cozinha, peças feitas para fazer parte da sua história.</p>' +
+    '<p>Madeira maciça, trabalho artesanal e a beleza de ter algo verdadeiramente único em casa.</p>';
+  var DETALHES_ARTESANAL = '<p>Produzidas artesanalmente, em pequenos lotes, cada tábua preserva características naturais da madeira, tornando cada peça verdadeiramente exclusiva.</p>';
+  var DETALHES_ROXINHA_MADEIRA = '<h5>Madeira</h5><p>Produzida em Roxinha (purpleheart), uma madeira nativa brasileira, reconhecida por sua resistência, densidade e pelo seu tom arroxeado natural. Por ser uma matéria-prima natural, pequenas variações de cor e veios fazem parte da identidade de cada peça.</p>';
+
+  var DETALHES = {
+    ipe:
+      '<h4>Conjunto Exclusivo de Tábuas em Jatobá — Edição Numerada</h4>' +
+      '<p class="detalhes-lead">Beleza natural, funcionalidade e exclusividade em cada detalhe.</p>' +
+      '<p>Este conjunto é único. Cada edição recebe uma numeração própria, e as fotografias apresentam exatamente as tábuas que você irá receber. Uma combinação de duas peças em madeira maciça, desenvolvidas para acompanhar sua rotina na cozinha e transformar sua bancada em um espaço ainda mais especial.</p>' +
+      '<p>Produzidas artesanalmente, em pequenos lotes, cada tábua preserva características naturais da madeira, tornando cada conjunto verdadeiramente exclusivo.</p>' +
+      '<h5>Medidas</h5><ul><li>Tábua grande: 32 × 42 cm</li><li>Tábua pequena: 17 × 32 cm</li></ul>' +
+      '<h5>Madeira e acabamento</h5>' +
+      '<p>Produzidas em Jatobá, uma madeira nativa brasileira, reconhecida por sua resistência, densidade e beleza natural.</p>' +
+      '<p>O acabamento é 100% natural, utilizando exclusivamente óleo mineral de grau alimentício e cera de abelha. Essa combinação protege e valoriza a madeira, preservando sua textura, tonalidade e características naturais.</p>' +
+      '<p>Com o passar do tempo, o Jatobá tende a escurecer, adquirindo uma tonalidade mais profunda e elegante. Por ser uma matéria-prima natural, pequenas variações de cor e veios fazem parte da identidade de cada peça.</p>' +
+      DETALHES_COMUNS,
+    tabuaRoxinha:
+      '<h5>Medidas</h5><ul><li>Tábua grande: 32 × 42 cm</li></ul>' +
+      '<h5>Madeira e acabamento</h5>' +
+      '<p>Produzidas em Roxinha, uma madeira nativa brasileira, reconhecida por sua resistência, densidade e beleza natural.</p>' +
+      '<p>O acabamento é 100% natural, utilizando exclusivamente óleo mineral de grau alimentício e cera de abelha. Essa combinação protege e valoriza a madeira, preservando sua textura, tonalidade e características naturais.</p>' +
+      '<p>Com o passar do tempo, a Roxinha tende a escurecer, adquirindo uma tonalidade mais profunda e elegante. Por ser uma matéria-prima natural, pequenas variações de cor e veios fazem parte da identidade de cada peça.</p>' +
+      DETALHES_COMUNS,
+    tabuaJatoba:
+      '<h5>Medidas</h5><ul><li>Tábua grande: 32 × 42 cm</li></ul>' +
+      '<h5>Madeira e acabamento</h5>' +
+      '<p>Produzidas em Jatobá, uma madeira nativa brasileira, reconhecida por sua resistência, densidade e beleza natural.</p>' +
+      '<p>O acabamento é 100% natural, utilizando exclusivamente óleo mineral de grau alimentício e cera de abelha. Essa combinação protege e valoriza a madeira, preservando sua textura, tonalidade e características naturais.</p>' +
+      '<p>Com o passar do tempo, o Jatobá tende a escurecer, adquirindo uma tonalidade mais profunda e elegante. Por ser uma matéria-prima natural, pequenas variações de cor e veios fazem parte da identidade de cada peça.</p>' +
+      DETALHES_COMUNS,
+    conjuntoRoxinha:
+      '<h4>Conjunto de Tábuas em Roxinha</h4>' +
+      '<p class="detalhes-lead">Beleza natural, funcionalidade e exclusividade em cada detalhe.</p>' +
+      '<p>Uma combinação de duas peças em madeira maciça — tábua de carne com canaleta e tábua de queijo — desenvolvidas para acompanhar sua rotina na cozinha e transformar sua bancada em um espaço ainda mais especial.</p>' +
+      DETALHES_ARTESANAL + DETALHES_ROXINHA_MADEIRA + DETALHES_ACABAMENTO + DETALHES_COMUNS
+  };
+
+  function atualizarModalPrecos() {
+    if (!produtoModalAtual) return;
+    var precoUnit = varianteAtual ? varianteAtual.preco : produtoModalAtual.preco;
+    var total = precoUnit * qtyAtual;
+    qtyValorEl.textContent = qtyAtual;
+    modalPriceMain.textContent = "R$ " + formatarPreco(total);
+    modalPricePix.textContent = "R$ " + formatarPreco(total * 0.95) + " no Pix";
+    modalPriceParcelado.textContent = "ou 3x de R$ " + formatarPreco(total / 3) + " no cartão";
+
+    if (produtoModalAtual.disponivel) {
+      var nomeCompleto = produtoModalAtual.nome + (varianteAtual ? " (" + varianteAtual.nome + ")" : "");
+      var mensagem = "Olá! Tenho interesse na " + nomeCompleto +
+        " (Quantidade: " + qtyAtual + ", Total: R$ " + formatarPreco(total) + ").";
+      modalBuyLink.href = linkWhatsapp(mensagem);
+      modalBuyLink.hidden = false;
+      modalAddCartBtn.hidden = false;
+      modalSoldLabel.hidden = true;
+      modalCartaoBtn.hidden = !!produtoModalAtual.whatsappNoCard;
+      modalCartaoBtn.textContent = "Pagar com cartão →";
+      modalCartaoBrick.hidden = true;
+      modalCartaoStatus.hidden = true;
+      if (cartaoBrickAtual) { cartaoBrickAtual.unmount(); cartaoBrickAtual = null; }
+    } else {
+      modalBuyLink.hidden = true;
+      modalAddCartBtn.hidden = true;
+      modalCartaoBtn.hidden = true;
+      modalCartaoBrick.hidden = true;
+      modalCartaoStatus.hidden = true;
+      modalSoldLabel.hidden = false;
+    }
+  }
+
+  function abrirModal(p) {
+    produtoModalAtual = p;
+    qtyAtual = 1;
+    varianteAtual = p.variantes ? p.variantes[0] : null;
+    modalNome.textContent = p.nome;
+    modalDescricao.textContent = p.descricao || "";
+    var detalhesEl = document.getElementById("modal-detalhes");
+    if (p.detalhes && DETALHES[p.detalhes]) {
+      detalhesEl.innerHTML = DETALHES[p.detalhes];
+      detalhesEl.hidden = false;
+    } else {
+      detalhesEl.innerHTML = "";
+      detalhesEl.hidden = true;
+    }
+    var obsEl = document.querySelector(".modal-obs");
+    if (obsEl) obsEl.hidden = p.detalhes === "ipe";
+    modalPhotoWrap.innerHTML = construirFotoHtml(p);
+    configurarCarrossel(modalPhotoWrap.querySelector(".photo"), p.fotos);
+    montarVariantes(p);
+    atualizarModalPrecos();
+    modalEl.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function fecharModal() {
+    modalEl.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function configurarModal() {
+    modalEl = document.getElementById("product-modal");
+    modalPhotoWrap = document.getElementById("modal-photo-wrap");
+    modalNome = document.getElementById("modal-nome");
+    modalDescricao = document.getElementById("modal-descricao");
+    modalVariantesWrap = document.getElementById("modal-variantes");
+    modalPriceMain = document.getElementById("modal-price-main");
+    modalPricePix = document.getElementById("modal-price-pix");
+    modalPriceParcelado = document.getElementById("modal-price-parcelado");
+    modalBuyLink = document.getElementById("modal-buy-link");
+    modalCartaoBtn = document.getElementById("modal-cartao-btn");
+    modalCartaoBrick = document.getElementById("modal-cartao-brick");
+    modalCartaoStatus = document.getElementById("modal-cartao-status");
+    modalSoldLabel = document.getElementById("modal-sold-label");
+    modalAddCartBtn = document.getElementById("modal-add-cart");
+    qtyValorEl = document.getElementById("qty-valor");
+
+    modalAddCartBtn.addEventListener("click", function () {
+      if (!produtoModalAtual || !produtoModalAtual.disponivel) return;
+      var precoUnit = varianteAtual ? varianteAtual.preco : produtoModalAtual.preco;
+      adicionarAoCarrinho(produtoModalAtual.nome, varianteAtual ? varianteAtual.nome : null, precoUnit, qtyAtual);
+      modalAddCartBtn.textContent = "Adicionado!";
+      window.setTimeout(function () { modalAddCartBtn.textContent = "Adicionar ao carrinho"; }, 1400);
+    });
+
+    modalCartaoBtn.addEventListener("click", function () {
+      if (!produtoModalAtual || !produtoModalAtual.disponivel) return;
+      var precoUnit = varianteAtual ? varianteAtual.preco : produtoModalAtual.preco;
+      var totalAtual = precoUnit * qtyAtual;
+      var nomeCompleto = produtoModalAtual.nome + (varianteAtual ? " (" + varianteAtual.nome + ")" : "");
+      modalCartaoBtn.hidden = true;
+      modalCartaoBrick.hidden = false;
+      renderizarCartaoBrick(modalCartaoBrick, modalCartaoStatus, totalAtual, "Compra JC Estúdio - " + nomeCompleto);
+    });
+
+    document.getElementById("product-modal-close").addEventListener("click", fecharModal);
+    document.getElementById("product-modal-backdrop").addEventListener("click", fecharModal);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modalEl.hidden) fecharModal();
+    });
+    document.getElementById("qty-minus").addEventListener("click", function () {
+      if (qtyAtual > 1) { qtyAtual--; atualizarModalPrecos(); }
+    });
+    document.getElementById("qty-plus").addEventListener("click", function () {
+      qtyAtual++;
+      atualizarModalPrecos();
+    });
+  }
+
+  function configurarCarrinho() {
+    var cartBtn = document.getElementById("cart-btn");
+    var cartModal = document.getElementById("cart-modal");
+    var cartBackdrop = document.getElementById("cart-modal-backdrop");
+    var cartClose = document.getElementById("cart-modal-close");
+    var itensWrap = document.getElementById("cart-itens");
+    var vazioMsg = document.getElementById("cart-vazio");
+    var totalEl = document.getElementById("cart-total");
+    var acoesWrap = document.getElementById("cart-acoes");
+    var whatsappBtn = document.getElementById("cart-whatsapp");
+    var pixBtn = document.getElementById("cart-pix-btn");
+    var pixWrap = document.getElementById("cart-checkout-pix");
+    var pixCopiarBtn = document.getElementById("cart-copiar-pix");
+    var pixChaveTexto = document.getElementById("cart-pix-chave-texto");
+    var pixClienteNome = document.getElementById("cart-cliente-nome");
+    var pixFinalizarBtn = document.getElementById("cart-finalizar-whatsapp");
+    var presenteOpcaoWrap = document.getElementById("cart-presente-opcao");
+    var presenteCheck = document.getElementById("cart-presente-check");
+    var presenteCampos = document.getElementById("cart-presente-campos");
+    var presenteNome = document.getElementById("cart-presente-nome");
+    var presenteCartao = document.getElementById("cart-presente-cartao");
+    var freteCalcWrap = document.getElementById("cart-frete-calc");
+    var cepInput = document.getElementById("cart-cep");
+    var calcularFreteBtn = document.getElementById("cart-calcular-frete");
+    var freteResultadoEl = document.getElementById("cart-frete-resultado");
+    var freteAtual = 0;
+    var pixChave = "jonatancandeia@hotmail.com";
+
+    formatarCepInput(cepInput);
+
+    function trechoPresenteCarrinho() {
+      return construirTrechoPresente(
+        presenteCheck.checked,
+        presenteNome.value.trim(),
+        presenteCartao.value.trim()
+      );
+    }
+
+    function totalComFreteCarrinho() {
+      return totalCarrinho() + freteAtual;
+    }
+
+    function trechoFreteCarrinho() {
+      if (freteAtual <= 0) return "";
+      return "\nFrete: R$ " + formatarPreco(freteAtual);
+    }
+
+    function montarCarrinho() {
+      if (carrinho.length === 0) {
+        itensWrap.innerHTML = "";
+        vazioMsg.hidden = false;
+        totalEl.hidden = true;
+        freteCalcWrap.hidden = true;
+        presenteOpcaoWrap.hidden = true;
+        acoesWrap.hidden = true;
+        pixWrap.hidden = true;
+        freteAtual = 0;
+        freteResultadoEl.hidden = true;
+        cepInput.value = "";
+        return;
+      }
+
+      vazioMsg.hidden = true;
+      totalEl.hidden = false;
+      freteCalcWrap.hidden = false;
+      presenteOpcaoWrap.hidden = false;
+      acoesWrap.hidden = false;
+
+      itensWrap.innerHTML = carrinho.map(function (item) {
+        return '<div class="cart-item">' +
+          '<div class="cart-item-info">' +
+            '<p class="cart-item-nome">' + item.nome +
+              (item.variante ? ' <span class="cart-item-variante">(' + item.variante + ')</span>' : '') +
+            '</p>' +
+            '<p class="cart-item-preco">' + item.qtd + 'x R$ ' + formatarPreco(item.preco) + '</p>' +
+          '</div>' +
+          '<button type="button" class="cart-item-remover" data-chave="' + item.chave + '" aria-label="Remover item">×</button>' +
+        '</div>';
+      }).join("");
+
+      itensWrap.querySelectorAll(".cart-item-remover").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var chave = btn.getAttribute("data-chave");
+          carrinho = carrinho.filter(function (i) { return i.chave !== chave; });
+          salvarCarrinho();
+          atualizarContadorCarrinho();
+          montarCarrinho();
+        });
+      });
+
+      atualizarMensagensCarrinho();
+    }
+
+    function atualizarMensagensCarrinho() {
+      var totalItens = totalCarrinho();
+      var totalFinal = totalComFreteCarrinho();
+      totalEl.textContent = freteAtual > 0
+        ? "Total: R$ " + formatarPreco(totalFinal) + " (produtos + frete)"
+        : "Total: R$ " + formatarPreco(totalFinal);
+
+      var mensagem = "Olá! Quero fechar o pedido com os seguintes itens:\n" +
+        carrinho.map(function (i) {
+          return "- " + i.qtd + "x " + i.nome + (i.variante ? " (" + i.variante + ")" : "") +
+            " — R$ " + formatarPreco(i.preco * i.qtd);
+        }).join("\n") +
+        trechoFreteCarrinho() +
+        "\nTotal: R$ " + formatarPreco(totalFinal) + trechoPresenteCarrinho();
+      whatsappBtn.href = linkWhatsapp(mensagem);
+    }
+
+    function atualizarCartFinalizar() {
+      var nomeCliente = pixClienteNome.value.trim();
+      var saudacao = nomeCliente ? "Olá, meu nome é " + nomeCliente + "! " : "Olá! ";
+      var totalFinal = totalComFreteCarrinho();
+      var mensagem = saudacao + "Já fiz o pagamento via Pix (chave " + pixChave + ") do pedido:\n" +
+        carrinho.map(function (i) {
+          return "- " + i.qtd + "x " + i.nome + (i.variante ? " (" + i.variante + ")" : "");
+        }).join("\n") +
+        trechoFreteCarrinho() +
+        "\nTotal: R$ " + formatarPreco(totalFinal) + " — vou enviar o comprovante aqui." + trechoPresenteCarrinho();
+      pixFinalizarBtn.href = linkWhatsapp(mensagem);
+      pixFinalizarBtn.hidden = false;
+    }
+
+    calcularFreteBtn.addEventListener("click", function () {
+      var resultado = calcularFrete(cepInput.value);
+      if (!resultado) {
+        freteResultadoEl.textContent = "CEP inválido. Digite os 8 números do CEP.";
+        freteResultadoEl.hidden = false;
+        return;
+      }
+      freteAtual = resultado.preco;
+      freteResultadoEl.innerHTML = "Frete para <strong>" + resultado.regiao + "</strong>: R$ " +
+        formatarPreco(resultado.preco) + " (" + resultado.prazo + ")";
+      freteResultadoEl.hidden = false;
+      atualizarMensagensCarrinho();
+      if (!pixWrap.hidden) {
+        gerarQrPix("cart-pix-qrcode", pixChave, totalComFreteCarrinho());
+        atualizarCartFinalizar();
+      }
+    });
+
+    presenteCheck.addEventListener("change", function () {
+      presenteCampos.hidden = !presenteCheck.checked;
+      atualizarMensagensCarrinho();
+      if (!pixWrap.hidden) atualizarCartFinalizar();
+    });
+    presenteNome.addEventListener("input", function () {
+      atualizarMensagensCarrinho();
+      if (!pixWrap.hidden) atualizarCartFinalizar();
+    });
+    presenteCartao.addEventListener("input", function () {
+      atualizarMensagensCarrinho();
+      if (!pixWrap.hidden) atualizarCartFinalizar();
+    });
+
+    function selecionarTextoPixCart() {
+      var range = document.createRange();
+      range.selectNodeContents(pixChaveTexto);
+      var selecao = window.getSelection();
+      selecao.removeAllRanges();
+      selecao.addRange(range);
+    }
+
+    function abrirCarrinho() {
+      montarCarrinho();
+      pixWrap.hidden = true;
+      cartModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharCarrinho() {
+      cartModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    cartBtn.addEventListener("click", abrirCarrinho);
+    cartClose.addEventListener("click", fecharCarrinho);
+    cartBackdrop.addEventListener("click", fecharCarrinho);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !cartModal.hidden) fecharCarrinho();
+    });
+
+    pixBtn.addEventListener("click", function () {
+      pixWrap.hidden = false;
+      gerarQrPix("cart-pix-qrcode", pixChave, totalComFreteCarrinho());
+      atualizarCartFinalizar();
+    });
+
+    pixClienteNome.addEventListener("input", atualizarCartFinalizar);
+
+    pixCopiarBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pixChave).then(function () {
+          pixCopiarBtn.textContent = "Copiado!";
+          window.setTimeout(function () { pixCopiarBtn.textContent = "Copiar chave"; }, 1800);
+        }).catch(function () {
+          selecionarTextoPixCart();
+        });
+      } else {
+        selecionarTextoPixCart();
+      }
+    });
+
+    atualizarContadorCarrinho();
+  }
+
+  var POSICOES_TABUA = {
+    "top-left": { top: "14%", left: "14%", maxWidth: "25%" },
+    "top-right": { top: "14%", left: "86%", maxWidth: "25%" },
+    "center": { top: "50%", left: "50%", maxWidth: "62%" },
+    "bottom-left": { top: "86%", left: "14%", maxWidth: "25%" },
+    "bottom-right": { top: "86%", left: "86%", maxWidth: "25%" }
+  };
+
+  var NOMES_POSICAO = {
+    "top-left": "canto superior esquerdo",
+    "top-right": "canto superior direito",
+    "center": "centro",
+    "bottom-left": "canto inferior esquerdo",
+    "bottom-right": "canto inferior direito"
+  };
+
+  function pixCampo(id, valor) {
+    var tamanho = valor.length < 10 ? "0" + valor.length : "" + valor.length;
+    return id + tamanho + valor;
+  }
+
+  function pixCrc16(payload) {
+    var polinomio = 0x1021;
+    var resultado = 0xFFFF;
+    for (var i = 0; i < payload.length; i++) {
+      resultado ^= (payload.charCodeAt(i) << 8);
+      for (var j = 0; j < 8; j++) {
+        if ((resultado & 0x8000) !== 0) {
+          resultado = ((resultado << 1) ^ polinomio) & 0xFFFF;
+        } else {
+          resultado = (resultado << 1) & 0xFFFF;
+        }
+      }
+    }
+    var hex = resultado.toString(16).toUpperCase();
+    while (hex.length < 4) hex = "0" + hex;
+    return hex;
+  }
+
+  function montarPayloadPix(chave, nome, cidade, valor) {
+    nome = nome.substring(0, 25);
+    cidade = cidade.substring(0, 15);
+
+    var contaMerchant = pixCampo("00", "BR.GOV.BCB.PIX") + pixCampo("01", chave);
+    var dadosAdicionais = pixCampo("05", "***");
+
+    var payload =
+      pixCampo("00", "01") +
+      pixCampo("26", contaMerchant) +
+      pixCampo("52", "0000") +
+      pixCampo("53", "986") +
+      pixCampo("54", valor.toFixed(2)) +
+      pixCampo("58", "BR") +
+      pixCampo("59", nome) +
+      pixCampo("60", cidade) +
+      pixCampo("62", dadosAdicionais) +
+      "6304";
+
+    return payload + pixCrc16(payload);
+  }
+
+  function gerarQrPix(containerId, chave, valor) {
+    var container = document.getElementById(containerId);
+    if (!container || typeof QRCode === "undefined") return;
+    container.innerHTML = "";
+    var payload = montarPayloadPix(chave, "JONATAN CANDEIAS SILVA", "VILA VELHA", valor);
+    new QRCode(container, {
+      text: payload,
+      width: 170,
+      height: 170,
+      colorDark: "#2a1f16",
+      colorLight: "#ffffff"
+    });
+  }
+
+  function removerFundoImagem(imgEl) {
+    var canvas = document.createElement("canvas");
+    canvas.width = imgEl.naturalWidth;
+    canvas.height = imgEl.naturalHeight;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(imgEl, 0, 0);
+
+    var dados;
+    try {
+      dados = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    } catch (erro) {
+      return imgEl.src;
+    }
+
+    var pixels = dados.data;
+    var largura = canvas.width;
+    var altura = canvas.height;
+    var cantos = [
+      0,
+      (largura - 1) * 4,
+      (altura - 1) * largura * 4,
+      ((altura - 1) * largura + largura - 1) * 4
+    ];
+    var bgR = 0, bgG = 0, bgB = 0;
+    cantos.forEach(function (i) {
+      bgR += pixels[i];
+      bgG += pixels[i + 1];
+      bgB += pixels[i + 2];
+    });
+    bgR /= 4; bgG /= 4; bgB /= 4;
+
+    var limite = 45;
+    for (var i = 0; i < pixels.length; i += 4) {
+      var dr = pixels[i] - bgR;
+      var dg = pixels[i + 1] - bgG;
+      var db = pixels[i + 2] - bgB;
+      var distancia = Math.sqrt(dr * dr + dg * dg + db * db);
+      if (distancia < limite) {
+        pixels[i + 3] = 0;
+      }
+    }
+
+    ctx.putImageData(dados, 0, 0);
+    return canvas.toDataURL("image/png");
+  }
+
+  function configurarLupa(containers) {
+    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+    var zoom = 2.3;
+    var tamanhoLente = 140;
+
+    containers.forEach(function (container) {
+      if (!container) return;
+      var lens = document.createElement("div");
+      lens.className = "lupa-lens";
+      lens.hidden = true;
+      var conteudo = document.createElement("div");
+      conteudo.className = "lupa-conteudo";
+      lens.appendChild(conteudo);
+      container.appendChild(lens);
+
+      function temLogoGravada() {
+        var g = container.querySelector(".logo-gravacao");
+        return !!(g && !g.hidden);
+      }
+
+      function atualizarClone() {
+        conteudo.innerHTML = "";
+        var rect = container.getBoundingClientRect();
+        var clone = container.cloneNode(true);
+        var lensClone = clone.querySelector(".lupa-lens");
+        if (lensClone) lensClone.remove();
+        var pontosClone = clone.querySelectorAll(".ponto");
+        pontosClone.forEach(function (p) { p.remove(); });
+        clone.classList.add("lupa-clone");
+        clone.style.position = "absolute";
+        clone.style.top = "0";
+        clone.style.left = "0";
+        clone.style.margin = "0";
+        clone.style.width = rect.width + "px";
+        clone.style.height = rect.height + "px";
+        clone.style.transformOrigin = "0 0";
+        conteudo.appendChild(clone);
+        return clone;
+      }
+
+      container.addEventListener("mouseenter", function () {
+        if (!temLogoGravada()) return;
+        atualizarClone();
+        lens.hidden = false;
+      });
+
+      container.addEventListener("mousemove", function (e) {
+        if (lens.hidden) return;
+        var rect = container.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+          lens.hidden = true;
+          return;
+        }
+        lens.style.left = (x - tamanhoLente / 2) + "px";
+        lens.style.top = (y - tamanhoLente / 2) + "px";
+        var clone = conteudo.firstElementChild;
+        if (clone) {
+          var offsetX = -x * zoom + tamanhoLente / 2;
+          var offsetY = -y * zoom + tamanhoLente / 2;
+          clone.style.transform = "translate(" + offsetX + "px, " + offsetY + "px) scale(" + zoom + ")";
+        }
+      });
+
+      container.addEventListener("mouseleave", function () {
+        lens.hidden = true;
+      });
+    });
+  }
+
+  function configurarPersonalizar() {
+    var upload = document.getElementById("logo-upload");
+    var uploadText = document.getElementById("upload-label-text");
+    var uploadWrapper = document.getElementById("upload-wrapper");
+    var nomeInputWrap = document.getElementById("nome-input-wrap");
+    var nomeInput = document.getElementById("nome-input");
+    var fonteTabs = document.getElementById("fonte-tabs");
+    var fonteBotoes = document.querySelectorAll("#fonte-tabs .tab");
+    var gravacao = document.getElementById("logo-gravacao");
+    var preview = document.getElementById("logo-preview");
+    var nomeGravado = document.getElementById("nome-gravado");
+    var laser = document.getElementById("laser-linha");
+    var pontos = document.querySelectorAll(".ponto");
+    var modoBotoes = document.querySelectorAll("#personalizar-modo .tab");
+    var avancarBtn = document.getElementById("avancar-btn");
+    var step1 = document.getElementById("personalizar-step1");
+    var step2 = document.getElementById("personalizar-step2");
+    var voltarBtn = document.getElementById("voltar-step1");
+    var tabuaGenerica = document.getElementById("tabua-preview");
+    var produtoPreviewFoto = document.getElementById("produto-preview-foto");
+    var produtoPreviewImg = document.getElementById("produto-preview-img");
+    var escolhaWrap = document.getElementById("produtos-escolha");
+    var finalizarBtn = document.getElementById("finalizar-whatsapp");
+    var pedidoAddCartBtn = document.getElementById("pedido-add-cart");
+    var pedidoFinalizarCompraBtn = document.getElementById("pedido-finalizar-compra");
+    var copiarPixBtn = document.getElementById("copiar-pix");
+    var pixChaveTexto = document.getElementById("pix-chave-texto");
+    var clienteNomeInput = document.getElementById("cliente-nome");
+    var avancarPagamentoBtn = document.getElementById("avancar-pagamento-btn");
+    var pedidoModal = document.getElementById("pedido-modal");
+    var pedidoModalFotoSlot = document.getElementById("pedido-modal-foto-slot");
+    configurarLupa([pedidoModalFotoSlot]);
+    var pedidoModalProduto = document.getElementById("pedido-modal-produto");
+    var pedidoModalValor = document.getElementById("pedido-modal-valor");
+    var pedidoModalClose = document.getElementById("pedido-modal-close");
+    var pedidoModalBackdrop = document.getElementById("pedido-modal-backdrop");
+    var presenteCheck = document.getElementById("pedido-presente-check");
+    var presenteCampos = document.getElementById("pedido-presente-campos");
+    var presenteNome = document.getElementById("pedido-presente-nome");
+    var presenteCartao = document.getElementById("pedido-presente-cartao");
+    var cepInput = document.getElementById("pedido-cep");
+    var calcularFreteBtn = document.getElementById("pedido-calcular-frete");
+    var freteResultadoEl = document.getElementById("pedido-frete-resultado");
+    var freteAtual = 0;
+    var pixChave = "jonatancandeia@hotmail.com";
+    var posicaoAtual = "center";
+    var modoAtual = "logo";
+    var fonteAtual = "fraunces";
+    var temConteudo = false;
+    var produtoEscolhido = null;
+    var produtosPecas = produtos.filter(function (p) { return p.categoria === "pecas"; });
+
+    function posicionarGravacao() {
+      gravacao.style.top = POSICOES_TABUA[posicaoAtual].top;
+      gravacao.style.left = POSICOES_TABUA[posicaoAtual].left;
+      gravacao.style.maxWidth = POSICOES_TABUA[posicaoAtual].maxWidth;
+      gravacao.classList.toggle("gravacao-canto", posicaoAtual !== "center");
+    }
+
+    var laserTimeoutId = null;
+
+    function gravar(elemento) {
+      elemento.classList.remove("gravando");
+      laser.classList.remove("ativa");
+      void elemento.offsetWidth;
+      elemento.classList.add("gravando");
+      laser.classList.add("ativa");
+      window.clearTimeout(laserTimeoutId);
+      laserTimeoutId = window.setTimeout(function () {
+        laser.classList.remove("ativa");
+      }, 1650);
+    }
+
+    function atualizarAvancar() {
+      avancarBtn.disabled = !temConteudo;
+    }
+
+    function totalComFretePedido() {
+      return (produtoEscolhido ? produtoEscolhido.preco : 0) + freteAtual;
+    }
+
+    function atualizarFinalizar() {
+      if (!produtoEscolhido) return;
+      var detalhe = modoAtual === "nome"
+        ? "o nome \"" + (nomeInput.value.trim() || "[nome a definir]") + "\" gravado"
+        : "a logo da minha empresa (vou enviar a arte por aqui)";
+      var nomeCliente = clienteNomeInput.value.trim();
+      var saudacao = nomeCliente ? "Olá, meu nome é " + nomeCliente + "! " : "Olá! ";
+      var trechoPresente = construirTrechoPresente(
+        presenteCheck.checked,
+        presenteNome.value.trim(),
+        presenteCartao.value.trim()
+      );
+      var trechoFrete = freteAtual > 0 ? " Frete: R$ " + formatarPreco(freteAtual) + "." : "";
+      var totalFinal = totalComFretePedido();
+      var mensagem = saudacao + "Quero a " + produtoEscolhido.nome + " personalizada com " + detalhe +
+        ", posicionada no " + NOMES_POSICAO[posicaoAtual] + "." + trechoFrete +
+        " Total: R$ " + formatarPreco(totalFinal) + ". Já fiz o pagamento via Pix (chave " +
+        pixChave + ") — vou enviar o comprovante aqui." + trechoPresente;
+      finalizarBtn.href = linkWhatsapp(mensagem);
+      finalizarBtn.hidden = false;
+    }
+
+    presenteCheck.addEventListener("change", function () {
+      presenteCampos.hidden = !presenteCheck.checked;
+      atualizarFinalizar();
+    });
+    presenteNome.addEventListener("input", atualizarFinalizar);
+    presenteCartao.addEventListener("input", atualizarFinalizar);
+
+    formatarCepInput(cepInput);
+
+    calcularFreteBtn.addEventListener("click", function () {
+      var resultado = calcularFrete(cepInput.value);
+      if (!resultado) {
+        freteResultadoEl.textContent = "CEP inválido. Digite os 8 números do CEP.";
+        freteResultadoEl.hidden = false;
+        return;
+      }
+      freteAtual = resultado.preco;
+      freteResultadoEl.innerHTML = "Frete para <strong>" + resultado.regiao + "</strong>: R$ " +
+        formatarPreco(resultado.preco) + " (" + resultado.prazo + ")";
+      freteResultadoEl.hidden = false;
+      pedidoModalValor.textContent = "R$ " + formatarPreco(totalComFretePedido()) + " (produto + frete)";
+      gerarQrPix("pix-qrcode", pixChave, totalComFretePedido());
+      atualizarFinalizar();
+    });
+
+    function selecionarTextoPix() {
+      var range = document.createRange();
+      range.selectNodeContents(pixChaveTexto);
+      var selecao = window.getSelection();
+      selecao.removeAllRanges();
+      selecao.addRange(range);
+    }
+
+    copiarPixBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pixChave).then(function () {
+          copiarPixBtn.textContent = "Copiado!";
+          window.setTimeout(function () { copiarPixBtn.textContent = "Copiar chave"; }, 1800);
+        }).catch(function () {
+          selecionarTextoPix();
+        });
+      } else {
+        selecionarTextoPix();
+      }
+    });
+
+    clienteNomeInput.addEventListener("input", function () {
+      if (produtoEscolhido) atualizarFinalizar();
+    });
+
+    modoBotoes.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        modoAtual = btn.getAttribute("data-modo");
+        modoBotoes.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        uploadWrapper.hidden = modoAtual !== "logo";
+        nomeInputWrap.hidden = modoAtual !== "nome";
+        fonteTabs.hidden = modoAtual !== "nome";
+        gravacao.classList.toggle("modo-nome", modoAtual === "nome");
+
+        gravacao.hidden = true;
+        temConteudo = false;
+        preview.hidden = true;
+        preview.classList.remove("gravando");
+        preview.removeAttribute("src");
+        nomeGravado.hidden = true;
+        nomeGravado.classList.remove("gravando");
+        nomeGravado.textContent = "";
+        nomeInput.value = "";
+        laser.classList.remove("ativa");
+
+        atualizarAvancar();
+      });
+    });
+
+    fonteBotoes.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fonteAtual = btn.getAttribute("data-fonte");
+        fonteBotoes.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        nomeGravado.className = "nome-gravado fonte-" + fonteAtual;
+        if (temConteudo) gravar(nomeGravado);
+      });
+    });
+
+    pontos.forEach(function (ponto) {
+      ponto.addEventListener("click", function () {
+        posicaoAtual = ponto.getAttribute("data-pos");
+        pontos.forEach(function (p) { p.classList.remove("active"); });
+        ponto.classList.add("active");
+        posicionarGravacao();
+        if (temConteudo) gravar(modoAtual === "nome" ? nomeGravado : preview);
+      });
+    });
+
+    upload.addEventListener("change", function () {
+      var arquivo = upload.files && upload.files[0];
+      if (!arquivo) return;
+      var leitor = new FileReader();
+      leitor.onload = function (e) {
+        var imgTemp = new Image();
+        imgTemp.onload = function () {
+          preview.src = removerFundoImagem(imgTemp);
+          preview.hidden = false;
+          gravacao.hidden = false;
+          temConteudo = true;
+          posicionarGravacao();
+          gravar(preview);
+          atualizarAvancar();
+        };
+        imgTemp.src = e.target.result;
+      };
+      leitor.readAsDataURL(arquivo);
+      uploadText.textContent = "Trocar logo";
+    });
+
+    nomeInput.addEventListener("input", function () {
+      var valor = nomeInput.value.trim();
+      nomeGravado.textContent = valor;
+
+      if (valor === "") {
+        gravacao.hidden = true;
+        temConteudo = false;
+        atualizarAvancar();
+        return;
+      }
+
+      var primeiraVez = !temConteudo;
+      temConteudo = true;
+      nomeGravado.hidden = false;
+      gravacao.hidden = false;
+      posicionarGravacao();
+      if (primeiraVez) {
+        gravar(nomeGravado);
+      }
+      atualizarAvancar();
+      if (produtoEscolhido) atualizarFinalizar();
+    });
+
+    avancarBtn.addEventListener("click", function () {
+      if (!temConteudo) return;
+      step1.hidden = true;
+      step2.hidden = false;
+    });
+
+    voltarBtn.addEventListener("click", function () {
+      step2.hidden = true;
+      step1.hidden = false;
+      tabuaGenerica.appendChild(gravacao);
+    });
+
+    escolhaWrap.innerHTML = produtosPecas.map(function (p, i) {
+      var miniatura = p.fotos
+        ? '<img src="' + p.fotos[0] + '" alt="">'
+        : '<span class="produto-escolha-sem-foto"></span>';
+      return '<button type="button" class="produto-escolha-btn" data-index="' + i + '">' +
+        miniatura +
+        '<span>' + p.nome + '</span>' +
+      '</button>';
+    }).join("");
+
+    escolhaWrap.querySelectorAll(".produto-escolha-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        escolhaWrap.querySelectorAll(".produto-escolha-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        var idx = Number(btn.getAttribute("data-index"));
+        produtoEscolhido = produtosPecas[idx];
+
+        if (produtoEscolhido.fotos && !produtoEscolhido.tabuaGenerica) {
+          var imgTeste = new Image();
+          imgTeste.onload = function () {
+            produtoPreviewFoto.style.aspectRatio = imgTeste.naturalWidth + " / " + imgTeste.naturalHeight;
+            produtoPreviewImg.src = produtoEscolhido.fotos[0];
+            produtoPreviewImg.hidden = false;
+          };
+          imgTeste.src = produtoEscolhido.fotos[0];
+        } else {
+          produtoPreviewImg.hidden = true;
+          produtoPreviewFoto.style.aspectRatio = "4 / 3";
+        }
+
+        produtoPreviewFoto.appendChild(gravacao);
+        gravacao.hidden = false;
+        avancarPagamentoBtn.disabled = false;
+        atualizarFinalizar();
+      });
+    });
+
+    function abrirPedidoModal() {
+      if (!produtoEscolhido) return;
+      freteAtual = 0;
+      cepInput.value = "";
+      freteResultadoEl.hidden = true;
+      pedidoModalFotoSlot.appendChild(produtoPreviewFoto);
+      pedidoModalProduto.textContent = produtoEscolhido.nome;
+      pedidoModalValor.textContent = "R$ " + formatarPreco(produtoEscolhido.preco);
+      gerarQrPix("pix-qrcode", pixChave, produtoEscolhido.preco);
+      atualizarFinalizar();
+      pedidoModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharPedidoModal() {
+      pedidoModal.hidden = true;
+      document.body.style.overflow = "";
+      step2.insertBefore(produtoPreviewFoto, step2.firstChild);
+    }
+
+    pedidoAddCartBtn.addEventListener("click", function () {
+      if (!produtoEscolhido) return;
+      var descricaoPersonalizacao = modoAtual === "nome"
+        ? "Nome \"" + (nomeInput.value.trim() || "sem nome definido") + "\" no " + NOMES_POSICAO[posicaoAtual]
+        : "Logo no " + NOMES_POSICAO[posicaoAtual];
+      adicionarAoCarrinho(produtoEscolhido.nome, descricaoPersonalizacao, produtoEscolhido.preco, 1);
+      pedidoAddCartBtn.textContent = "Adicionado!";
+      window.setTimeout(function () {
+        pedidoAddCartBtn.textContent = "Adicionar ao carrinho e continuar comprando";
+        fecharPedidoModal();
+      }, 900);
+    });
+
+    pedidoFinalizarCompraBtn.addEventListener("click", function () {
+      if (!produtoEscolhido) return;
+      var descricaoPersonalizacao = modoAtual === "nome"
+        ? "Nome \"" + (nomeInput.value.trim() || "sem nome definido") + "\" no " + NOMES_POSICAO[posicaoAtual]
+        : "Logo no " + NOMES_POSICAO[posicaoAtual];
+      adicionarAoCarrinho(produtoEscolhido.nome, descricaoPersonalizacao, produtoEscolhido.preco, 1);
+      fecharPedidoModal();
+      var cartBtn = document.getElementById("cart-btn");
+      if (cartBtn) cartBtn.click();
+    });
+
+    avancarPagamentoBtn.addEventListener("click", abrirPedidoModal);
+    pedidoModalClose.addEventListener("click", fecharPedidoModal);
+    pedidoModalBackdrop.addEventListener("click", fecharPedidoModal);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !pedidoModal.hidden) fecharPedidoModal();
+    });
+  }
+
+  function configurarWhatsapp() {
+    var mensagemGeral = "Olá! Vi o site e queria saber mais sobre as peças em madeira.";
+    var link = linkWhatsapp(mensagemGeral);
+    document.getElementById("nav-whatsapp").href = link;
+    document.getElementById("float-whatsapp").href = link;
+  }
+
+  function configurarCookieBanner() {
+    var banner = document.getElementById("cookie-banner");
+    var ok = document.getElementById("cookie-ok");
+    var aceitou = false;
+    try { aceitou = localStorage.getItem("cookies-ok") === "1"; } catch (e) {}
+    if (!aceitou) banner.hidden = false;
+    ok.addEventListener("click", function () {
+      banner.hidden = true;
+      try { localStorage.setItem("cookies-ok", "1"); } catch (e) {}
+    });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  configurarModal();
+  configurarCarrinho();
+  configurarTabs();
+  montarGrid();
+  montarDepoimentos();
+  configurarPersonalizar();
+  configurarWhatsapp();
+  configurarCookieBanner();
+</script>
+
+</body>
+</html>
