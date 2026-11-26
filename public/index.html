@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JC Estúdio</title>
+<meta name="description" content="JC Estúdio — peças artesanais em madeira maciça: tábuas de corte, conjuntos, vasos e móveis sob encomenda. Pagamento seguro com cartão direto no site.">
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+<!-- Troque SEU-DOMINIO-AQUI pelo domínio definitivo assim que estiver publicado -->
+<link rel="canonical" href="https://SEU-DOMINIO-AQUI/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JC Estúdio">
+<meta property="og:title" content="JC Estúdio — Peças artesanais em madeira">
+<meta property="og:description" content="Tábuas, conjuntos, vasos e móveis em madeira maciça, feitos à mão. Pagamento seguro direto pelo site.">
+<meta property="og:image" content="https://SEU-DOMINIO-AQUI/assets/banner-pecas.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
@@ -973,6 +984,22 @@
     .card:hover { animation: card-pulo 0.35s ease; }
   }
 </style>
+<!-- Meta Pixel: troque SEU_PIXEL_ID_AQUI pelo ID real assim que você passar -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'SEU_PIXEL_ID_AQUI');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=SEU_PIXEL_ID_AQUI&ev=PageView&noscript=1"
+/></noscript>
 </head>
 <body>
 
@@ -1336,6 +1363,9 @@
                 statusEl.className = "cartao-status ok";
                 statusEl.textContent = "Pagamento aprovado! Em breve entraremos em contato pelo WhatsApp para confirmar os detalhes do pedido.";
                 containerEl.hidden = true;
+                if (typeof fbq === "function") {
+                  fbq("track", "Purchase", { value: valor, currency: "BRL" });
+                }
               } else if (resultado.status === "in_process" || resultado.status === "pending") {
                 statusEl.className = "cartao-status espera";
                 statusEl.textContent = "Pagamento em análise. Avisaremos quando for aprovado.";
