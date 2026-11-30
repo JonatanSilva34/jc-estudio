@@ -1253,7 +1253,6 @@
       <button type="button" class="buy-link" id="modal-cartao-btn" hidden>Pagar com cartão →</button>
       <div id="modal-cartao-brick" class="cartao-brick" hidden></div>
       <p class="cartao-status" id="modal-cartao-status" hidden></p>
-      <a class="buy-link" id="modal-cartao-whatsapp" target="_blank" rel="noopener" hidden>Avisar no WhatsApp →</a>
       <span class="sold-label" id="modal-sold-label" hidden>Indisponível no momento</span>
     </div>
     <div class="modal-detalhes" id="modal-detalhes" hidden></div>
@@ -1385,18 +1384,10 @@
             .then(function (resultado) {
               if (resultado.status === "approved") {
                 statusEl.className = "cartao-status ok";
-                statusEl.textContent = "Pagamento aprovado! Clique no botão abaixo pra nos avisar no WhatsApp.";
+                statusEl.textContent = "Pagamento aprovado! Em breve entraremos em contato pelo WhatsApp para confirmar os detalhes do pedido.";
                 containerEl.hidden = true;
                 if (typeof fbq === "function") {
                   fbq("track", "Purchase", { value: valor, currency: "BRL" });
-                }
-                var nomeCompletoPedido = produtoNome + (varianteNome ? " (" + varianteNome + ")" : "");
-                var mensagemPedido = "Olá! Acabei de pagar com cartão no site: " + quantidade + "x " +
-                  nomeCompletoPedido + ", total R$ " + formatarPreco(valor) + ". Pagamento aprovado (ID " +
-                  resultado.id + ").";
-                if (modalCartaoWhatsapp) {
-                  modalCartaoWhatsapp.href = linkWhatsapp(mensagemPedido);
-                  modalCartaoWhatsapp.hidden = false;
                 }
               } else if (resultado.status === "in_process" || resultado.status === "pending") {
                 statusEl.className = "cartao-status espera";
@@ -1683,7 +1674,7 @@
   }
 
   var modalEl, modalPhotoWrap, modalNome, modalDescricao, modalVariantesWrap, modalPriceMain,
-    modalPricePix, modalPriceParcelado, modalBuyLink, modalCartaoBtn, modalCartaoBrick, modalCartaoStatus, modalCartaoWhatsapp, modalSoldLabel, modalAddCartBtn, qtyValorEl;
+    modalPricePix, modalPriceParcelado, modalBuyLink, modalCartaoBtn, modalCartaoBrick, modalCartaoStatus, modalSoldLabel, modalAddCartBtn, qtyValorEl;
   var qtyAtual = 1;
   var produtoModalAtual = null;
   var varianteAtual = null;
@@ -1779,7 +1770,6 @@
       modalCartaoBtn.textContent = "Pagar com cartão →";
       modalCartaoBrick.hidden = true;
       modalCartaoStatus.hidden = true;
-      modalCartaoWhatsapp.hidden = true;
       if (cartaoBrickAtual) { cartaoBrickAtual.unmount(); cartaoBrickAtual = null; }
     } else {
       modalBuyLink.hidden = true;
@@ -1787,7 +1777,6 @@
       modalCartaoBtn.hidden = true;
       modalCartaoBrick.hidden = true;
       modalCartaoStatus.hidden = true;
-      modalCartaoWhatsapp.hidden = true;
       modalSoldLabel.hidden = false;
     }
   }
@@ -1834,7 +1823,6 @@
     modalCartaoBtn = document.getElementById("modal-cartao-btn");
     modalCartaoBrick = document.getElementById("modal-cartao-brick");
     modalCartaoStatus = document.getElementById("modal-cartao-status");
-    modalCartaoWhatsapp = document.getElementById("modal-cartao-whatsapp");
     modalSoldLabel = document.getElementById("modal-sold-label");
     modalAddCartBtn = document.getElementById("modal-add-cart");
     qtyValorEl = document.getElementById("qty-valor");
