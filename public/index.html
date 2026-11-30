@@ -1308,7 +1308,7 @@
 
   var cartaoBrickAtual = null;
 
-  function renderizarCartaoBrick(containerEl, statusEl, valor, descricao) {
+  function renderizarCartaoBrick(containerEl, statusEl, valor, produtoNome, varianteNome, quantidade) {
     var mp = getMp();
     if (!mp) {
       statusEl.hidden = false;
@@ -1353,8 +1353,9 @@
               payment_method_id: formData.payment_method_id,
               installments: formData.installments,
               payer: formData.payer,
-              transaction_amount: valor,
-              description: descricao
+              produto: produtoNome,
+              variante: varianteNome,
+              quantidade: quantidade
             })
           })
             .then(function (resp) { return resp.json(); })
@@ -1816,10 +1817,9 @@
       if (!produtoModalAtual || !produtoModalAtual.disponivel) return;
       var precoUnit = varianteAtual ? varianteAtual.preco : produtoModalAtual.preco;
       var totalAtual = precoUnit * qtyAtual;
-      var nomeCompleto = produtoModalAtual.nome + (varianteAtual ? " (" + varianteAtual.nome + ")" : "");
       modalCartaoBtn.hidden = true;
       modalCartaoBrick.hidden = false;
-      renderizarCartaoBrick(modalCartaoBrick, modalCartaoStatus, totalAtual, "Compra JC Estúdio - " + nomeCompleto);
+      renderizarCartaoBrick(modalCartaoBrick, modalCartaoStatus, totalAtual, produtoModalAtual.nome, varianteAtual ? varianteAtual.nome : null, qtyAtual);
     });
 
     document.getElementById("product-modal-close").addEventListener("click", fecharModal);
